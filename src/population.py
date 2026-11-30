@@ -8,10 +8,14 @@ from src.config import (
 )
 
 
-def create_population():
+def create_population(population_size=None):
+
+    if population_size is None:
+        population_size = POPULATION_SIZE
+            
     population = []
 
-    for _ in range(POPULATION_SIZE):
+    for _ in range(population_size):
         individual = []
 
         for _ in range(DIMENSION):
